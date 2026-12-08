@@ -1,0 +1,125 @@
+# Cannonball examples
+
+Australian and New Zealand supermarket prices, with the history, from the [Cannonball API](https://cannonballdata.com/docs): Coles, Woolworths, IGA, ALDI, Woolworths NZ, New World and PAK'nSAVE, plus Dan Murphy's, BWS, Liquorland and Bunnings. Prices are read daily from each retailer's public website, by state (New Zealand: by region).
+
+History starts on 29 September 2026 for the Australian supermarkets and on 10 October 2026 for New Zealand, liquor and hardware. It grows by a day every morning.
+
+| Folder | What it is |
+|---|---|
+| [`nextjs-price-tracker`](nextjs-price-tracker) | A Next.js app: search, compare one product at every retailer, chart its daily price. Every call is server-side. |
+| [`supabase-edge-proxy`](supabase-edge-proxy) | One Supabase edge function that holds the key and forwards a short list of read calls. The pattern Lovable and Bolt apps need. |
+| [`python-notebook`](python-notebook) | A Jupyter / Colab notebook: search, compare, a price chart and this week's specials in pandas. |
+| [`n8n-weekly-specials`](n8n-weekly-specials) | An n8n workflow: this week's specials in your state, emailed every Wednesday. |
+
+## Get a key (a minute, no card)
+
+https://app.cannonballdata.com/api-key. The Free plan is 1,000 requests a month (10 a minute, 2 at once), up to 25 results a call, and 7 days of price history. Paid plans read more history: https://cannonballdata.com/pricing.
+
+```bash
+export CANNONBALL_KEY="cbf_..."
+curl -H "X-Api-Key: $CANNONBALL_KEY" "https://app.cannonballdata.com/api/v1/search?q=tim+tam&state=QLD&limit=3"
+```
+
+Every example reads the key from the environment (`CANNONBALL_KEY`) or the platform's secrets. None of them puts it in browser code.
+
+## Build it in Lovable, Bolt or Replit
+
+Paste one of these as your first message. Put your key in the platform's secrets as `CANNONBALL_KEY` when it asks; never paste the key into the chat.
+
+### Lovable
+
+Connect Supabase (or turn on Lovable Cloud) first, so the app can have an edge function and a secret.
+
+```text
+Build a grocery price tracker for Australia using the Cannonball API.
+Docs (read first): https://cannonballdata.com/llms-full.txt
+
+Rules:
+- The API key is the Supabase secret CANNONBALL_KEY. Never put it in frontend code.
+- Create one Supabase edge function, "cannonball", that forwards GET requests to
+  https://app.cannonballdata.com/api/v1/<path> with the header X-Api-Key: CANNONBALL_KEY,
+  and only allows the paths search, products/<id>, products/<id>/history, compare and specials.
+  (A working version: https://github.com/cannonballdata/cannonball-examples/tree/main/supabase-edge-proxy)
+  The frontend calls only this edge function.
+- Call the API one request at a time (a key may run 2 at once), and search when the user presses Enter, not on every keystroke.
+- Prices are integer cents by state: show them as dollars, with the state and the day they are from.
+
+Screens:
+1. A search box (GET /v1/search?q=...&state=<the user's state>). Each result shows name, size,
+   retailer and the price in the chosen state.
+2. A product page: the price at every retailer (GET /v1/compare?product={id}&state=...) cheapest first,
+   and a line chart of GET /v1/products/{id}/history?state=... (one point a day).
+3. A state picker: NSW, VIC, QLD, SA, WA, TAS, ACT, NT.
+
+Footer on every screen: "Data: Cannonball" linked to https://cannonballdata.com, and
+"Prices are read daily from each retailer's website and may differ in store."
+```
+
+### Bolt
+
+Connect Supabase in Bolt first (Bolt's Supabase integration), so the key can live in an edge function's secrets.
+
+```text
+Build "Specials this week": a mobile-friendly list of this week's supermarket specials in Australia,
+using the Cannonball API. Docs (read first): https://cannonballdata.com/llms-full.txt
+
+Rules:
+- The API key is the Supabase edge function secret CANNONBALL_KEY. Never put it in frontend code or in .env files the browser can read (no VITE_ prefix).
+- One Supabase edge function, "cannonball", forwards GET /v1/specials and GET /v1/search to
+  https://app.cannonballdata.com/api/v1/... with the header X-Api-Key. The frontend calls only that function.
+- One request at a time; cache each answer for an hour (prices change once a day).
+
+The app:
+1. A state picker (NSW, VIC, QLD, SA, WA, TAS, ACT, NT) and chain chips (coles, woolworths, iga, aldi).
+2. GET /v1/specials?week=current&state=...&chain=...&vertical=grocery: cards with product name, size, retailer,
+   sale price, normal price and discount_percent, biggest discount first.
+3. A "Next week" tab: the same call with week=next (announced catalogue specials that haven't started).
+Prices are integer cents: show dollars. Footer: "Data: Cannonball" linked to https://cannonballdata.com,
+and "Prices are read daily from each retailer's website and may differ in store."
+```
+
+### Replit
+
+```text
+Build a small web app with a Node (Express) backend and a plain HTML frontend:
+"Is this special really a special?" for Australian supermarket products, using the Cannonball API.
+Docs (read first): https://cannonballdata.com/llms-full.txt
+
+Rules:
+- The API key is the Replit Secret CANNONBALL_KEY, read on the server as process.env.CANNONBALL_KEY.
+  The browser never sees it: the frontend calls only our own /api/* routes.
+- Server routes call https://app.cannonballdata.com/api/v1/... with the header X-Api-Key, one request at a time.
+
+The app:
+1. /api/search?q=&state= -> GET /v1/search. A search box and state picker.
+2. For a chosen product: GET /v1/products/{id}/history?state=... and show a line chart of price_cents by day,
+   marking on_special days, with the normal price (normal_cents) as a second line where present.
+3. A one-line summary: today's price, the lowest and highest in the window, and how far below its normal price it is.
+   The Free plan reads 7 days of history; say so under the chart.
+Prices are integer cents: show dollars. Footer: "Data: Cannonball" linked to https://cannonballdata.com,
+and "Prices are read daily from each retailer's website and may differ in store."
+```
+
+More prompts (v0, Cursor, Claude Code, n8n): https://cannonballdata.com/docs/guides/lovable
+
+## Use it from your AI assistant (MCP)
+
+The same API is a remote MCP server at `https://app.cannonballdata.com/api/mcp` (your key in the `X-Api-Key` header). In Claude Code:
+
+```bash
+claude mcp add --transport http cannonball https://app.cannonballdata.com/api/mcp --header "X-Api-Key: $CANNONBALL_KEY"
+```
+
+Then ask "compare Tim Tam Original prices in QLD and show the last 7 days at Woolworths". Setup for Cursor and other clients: https://cannonballdata.com/docs/mcp
+
+## The rules that come with a free key
+
+- Show **Data: Cannonball** linked to https://cannonballdata.com wherever your app shows the data.
+- Prices are information read from public websites on a given day; say when they're from, and that they may differ in store.
+- Don't imply a retailer endorses your app, and don't copy the data out in bulk. The full free terms are on the key page: https://app.cannonballdata.com/api-key
+
+## Built something?
+
+Tell us through https://cannonballdata.com/contact (a link, a screenshot and one line on what it does), and we'll add it to the showcase.
+
+Cannonball is an Australian business, independent of every retailer. Examples are MIT licensed; the data is under the API terms.

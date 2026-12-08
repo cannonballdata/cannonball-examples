@@ -1,0 +1,4 @@
+# Minimal config for this one function. The frontend calls it with the project's anon key (Supabase checks the JWT).
+# Set verify_jwt = false only if you want it callable without Supabase auth, and then set ALLOWED_ORIGINS.
+[functions.cannonball]
+verify_jwt = true

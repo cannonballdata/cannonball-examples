@@ -1,0 +1,193 @@
+{
+  "name": "Cannonball: this week's specials by email",
+  "nodes": [
+    {
+      "id": "b1d2a3c4-0001-4a00-8000-000000000001",
+      "name": "Every Wednesday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                3
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b1d2a3c4-0006-4a00-8000-000000000006",
+      "name": "Run it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b1d2a3c4-0002-4a00-8000-000000000002",
+      "name": "Cannonball specials",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "url": "https://app.cannonballdata.com/api/v1/specials",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "week",
+              "value": "current"
+            },
+            {
+              "name": "state",
+              "value": "QLD"
+            },
+            {
+              "name": "chain",
+              "value": "coles,woolworths"
+            },
+            {
+              "name": "vertical",
+              "value": "grocery"
+            },
+            {
+              "name": "limit",
+              "value": "25"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "cannonballKey01",
+          "name": "Cannonball API key"
+        }
+      }
+    },
+    {
+      "id": "b1d2a3c4-0003-4a00-8000-000000000003",
+      "name": "One item per special",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "b1d2a3c4-0004-4a00-8000-000000000004",
+      "name": "Write the list",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const $ = (c) => (c == null ? '?' : '$' + (c / 100).toFixed(2));\nconst lines = $input.all().map(({ json: s }) => {\n  const was = s.prices.normal_cents ? ` (was ${$(s.prices.normal_cents)})` : '';\n  return `${s.product.name} ${s.product.size ?? ''} at ${s.product.retailer.name}: ${$(s.prices.sale_cents)}${was}`;\n});\nconst text = [\n  `This week's specials in ${$input.first().json.location.code}:`,\n  '',\n  ...lines,\n  '',\n  \"Data: Cannonball (cannonballdata.com). Prices are read daily from each retailer's website and may differ in store.\",\n].join('\\n');\nreturn [{ json: { subject: `Specials this week: ${lines.length} items`, text } }];"
+      }
+    },
+    {
+      "id": "b1d2a3c4-0005-4a00-8000-000000000005",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        0
+      ],
+      "disabled": true,
+      "parameters": {
+        "fromEmail": "you@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every Wednesday 8am": {
+      "main": [
+        [
+          {
+            "node": "Cannonball specials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cannonball specials": {
+      "main": [
+        [
+          {
+            "node": "One item per special",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per special": {
+      "main": [
+        [
+          {
+            "node": "Write the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the list": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run it now": {
+      "main": [
+        [
+          {
+            "node": "Cannonball specials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

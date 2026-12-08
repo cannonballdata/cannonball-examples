@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+*.log
+.ipynb_checkpoints/
+__pycache__/
+.cursor/mcp.json
+.DS_Store
