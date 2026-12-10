@@ -3,12 +3,12 @@
   "name": "io.github.cannonballdata/prices",
   "title": "Cannonball prices",
   "description": "Australian and New Zealand supermarket, liquor and hardware prices by state, with daily history.",
-  "websiteUrl": "https://cannonballdata.com/docs/mcp",
+  "websiteUrl": "https://cannonballdata.com/docs/mcp?utm_source=mcp-registry",
   "repository": {
     "url": "https://github.com/cannonballdata/cannonball-examples",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "remotes": [
     {
       "type": "streamable-http",
