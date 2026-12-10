@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cannonballdata/prices",
+  "title": "Cannonball prices",
+  "description": "Australian and New Zealand supermarket, liquor and hardware prices by state, with daily history.",
+  "websiteUrl": "https://cannonballdata.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/cannonballdata/cannonball-examples",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.cannonballdata.com/api/mcp",
+      "headers": [
+        {
+          "name": "X-Api-Key",
+          "description": "Optional: your Cannonball API key. Without it, the client signs you in with OAuth.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
