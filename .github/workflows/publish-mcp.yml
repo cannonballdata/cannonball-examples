@@ -1,0 +1,25 @@
+# Publishes server.json to the official MCP Registry (io.github.cannonballdata/prices).
+# GitHub OIDC proves this repo is in the cannonballdata org: no token or secret is stored anywhere.
+name: Publish to the MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher 1.8.23
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version
+      - name: Validate
+        run: ./mcp-publisher validate
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
+      - name: Show the registry entry
+        run: curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.cannonballdata/prices"

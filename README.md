@@ -104,11 +104,13 @@ More prompts (v0, Cursor, Claude Code, n8n): https://cannonballdata.com/docs/gui
 
 ## Use it from your AI assistant (MCP)
 
-The same API is a remote MCP server at `https://app.cannonballdata.com/api/mcp` (your key in the `X-Api-Key` header). In Claude Code:
+The same API is a remote MCP server at `https://app.cannonballdata.com/api/mcp`. Add the URL and your AI app signs you in to Cannonball (OAuth); or pass your key in the `X-Api-Key` header. In Claude, Settings > Connectors > Add custom connector with that URL. In Claude Code:
 
 ```bash
-claude mcp add --transport http cannonball https://app.cannonballdata.com/api/mcp --header "X-Api-Key: $CANNONBALL_KEY"
+claude mcp add --transport http cannonball https://app.cannonballdata.com/api/mcp
 ```
+
+Then run `/mcp` and sign in. Registry name: `io.github.cannonballdata/prices` ([server.json](server.json)).
 
 Then ask "compare Tim Tam Original prices in QLD and show the last 7 days at Woolworths". Setup for Cursor and other clients: https://cannonballdata.com/docs/mcp
 
