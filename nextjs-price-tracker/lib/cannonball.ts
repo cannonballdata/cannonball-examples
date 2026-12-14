@@ -12,7 +12,7 @@ export class CannonballError extends Error {
 
 export async function cannonball<T>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
   const key = process.env.CANNONBALL_KEY;
-  if (!key) throw new CannonballError(500, "missing_key", "Set CANNONBALL_KEY in .env.local (a free key: https://app.cannonballdata.com/api-key).");
+  if (!key) throw new CannonballError(500, "missing_key", "Set CANNONBALL_KEY in .env.local (get a key: https://app.cannonballdata.com/api-key).");
   const qs = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => !!e[1]));
   const res = await fetch(`${BASE}${path}${qs.size ? `?${qs}` : ""}`, {
     headers: { "X-Api-Key": key, Accept: "application/json" },

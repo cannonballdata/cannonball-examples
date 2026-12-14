@@ -4,8 +4,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const id = decodeURIComponent((await params).id);
   const state = stateOf((await searchParams).state);
   try {
-    // Three calls, one after another: a key may have 2 requests running at once (Free: 10 a minute).
-    // History reads your plan's window (Free: 7 days).
+    // Three calls, one after another: a key may have 4 requests running at once (trial and Starter: 60 a minute).
+    // History reads your plan's window (trial and Starter: 90 days).
     const { data: product } = await cannonball<{ data: Product }>(`/v1/products/${encodeURIComponent(id)}`, { state });
     const compare = await cannonball<{ data: Compared[] }>("/v1/compare", { product: id, state });
     const history = await cannonball<{ from: string; to: string; data: HistoryRow[] }>(`/v1/products/${encodeURIComponent(id)}/history`, { state });
