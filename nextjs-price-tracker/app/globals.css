@@ -9,3 +9,9 @@ td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid #ddd; }
 .special { color: #b3261e; font-weight: 600; }
 .muted { color: #666; font-size: 0.9rem; }
 footer { margin-top: 32px; color: #555; font-size: 0.85rem; }
+h2 { margin-top: 28px; }
+form.inline { display: inline; margin: 0; }
+button.link { background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; padding: 0 0 0 8px; font-size: 0.85rem; }
+.card { background: #fff; border: 1px solid #e3e3e3; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.card table { margin: 6px 0 0; }
+.cheapest td:first-child, .cheapest td:nth-child(2) { font-weight: 700; }

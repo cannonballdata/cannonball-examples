@@ -10,16 +10,28 @@ export class CannonballError extends Error {
   }
 }
 
+// Prices change once a day, so each answer is kept for an hour in this server's memory (and in Next's
+// fetch cache where the host has one). That keeps a small app well inside the plan's request limits.
+const TTL_MS = 60 * 60 * 1000;
+// On globalThis so every part of the server (pages and server actions) shares one cache.
+const g = globalThis as typeof globalThis & { __cannonballMemo?: Map<string, { at: number; body: unknown }> };
+const memo = (g.__cannonballMemo ??= new Map());
+
 export async function cannonball<T>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
-  const key = process.env.CANNONBALL_KEY;
-  if (!key) throw new CannonballError(500, "missing_key", "Set CANNONBALL_KEY in .env.local (get a key: https://app.cannonballdata.com/api-key).");
+  const key = process.env.CANNONBALL_API_KEY ?? process.env.CANNONBALL_KEY;
+  if (!key) throw new CannonballError(500, "missing_key", "Set CANNONBALL_API_KEY in .env.local or your host's environment (get a key: https://app.cannonballdata.com/api-key).");
   const qs = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => !!e[1]));
-  const res = await fetch(`${BASE}${path}${qs.size ? `?${qs}` : ""}`, {
+  const url = `${BASE}${path}${qs.size ? `?${qs}` : ""}`;
+  const hit = memo.get(url);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.body as T;
+  const res = await fetch(url, {
     headers: { "X-Api-Key": key, Accept: "application/json" },
-    next: { revalidate: 3600 }, // prices change once a day; cache an hour to save your quota
+    next: { revalidate: 3600 },
   });
   const body = await res.json().catch(() => null);
   if (!res.ok) throw new CannonballError(res.status, body?.error?.code ?? "error", body?.error?.message ?? res.statusText);
+  if (memo.size > 500) memo.clear();
+  memo.set(url, { at: Date.now(), body });
   return body as T;
 }
 
@@ -42,13 +54,16 @@ export type Product = {
   prices: StatePrice[];
 };
 export type Compared = {
-  product: { id: string; retailer: { name: string }; name: string | null; size: string | null };
+  product: { id: string; retailer: { id: string; name: string }; name: string | null; brand: string | null; size: string | null; gtin: string | null };
   location: Location;
   prices: { median_cents: number | null; normal_cents: number | null };
   on_special: boolean;
 };
 export type HistoryRow = { day: string; location: Location; price_cents: number | null; normal_cents: number | null; on_special: boolean };
 
+// Some retailers leave the brand out of the name ("Spread"): put it back for display.
+export const displayName = (p: { name: string | null; brand?: string | null }) =>
+  p.brand && p.name && !p.name.toLowerCase().includes(p.brand.toLowerCase().replace(/'s$/, "")) ? `${p.brand} ${p.name}` : p.name ?? "";
 export const money = (cents: number | null | undefined) => (cents == null ? "-" : `$${(cents / 100).toFixed(2)}`);
 export const STATES = ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "ACT", "NT"] as const;
 export const stateOf = (s: string | undefined) => (STATES as readonly string[]).includes(s ?? "") ? s! : "NSW";

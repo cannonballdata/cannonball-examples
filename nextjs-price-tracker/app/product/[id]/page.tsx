@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { cannonball, CannonballError, money, stateOf, type Compared, type HistoryRow, type Product } from "@/lib/cannonball";
+import { getWatchlist } from "@/lib/watchlist";
+import { watch } from "../../actions";
 
 export default async function ProductPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ state?: string }> }) {
   const id = decodeURIComponent((await params).id);
@@ -8,11 +11,17 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
     // History reads your plan's window (trial and Starter: 90 days).
     const { data: product } = await cannonball<{ data: Product }>(`/v1/products/${encodeURIComponent(id)}`, { state });
     const compare = await cannonball<{ data: Compared[] }>("/v1/compare", { product: id, state });
-    const history = await cannonball<{ from: string; to: string; data: HistoryRow[] }>(`/v1/products/${encodeURIComponent(id)}/history`, { state });
+    // About the last 90 days: the trial and Starter read 90 days of history (a date before that is refused).
+    const from = new Date(Date.now() - 88 * 86400_000).toISOString().slice(0, 10);
+    const history = await cannonball<{ from: string; to: string; data: HistoryRow[] }>(`/v1/products/${encodeURIComponent(id)}/history`, { state, from });
+    const watched = (await getWatchlist()).includes(id);
     const rows = history.data.filter((r) => r.location.code === state);
     return (
       <>
         <h1>{product.name} <span className="muted">{product.size}</span></h1>
+        {watched ? <p className="muted">On <Link href={`/?state=${state}`}>your list</Link>.</p> : (
+          <form action={watch}><input type="hidden" name="id" value={id} /><button>Watch this product</button></form>
+        )}
         <p className="muted">{product.retailer.name}{product.gtin ? `, barcode ${product.gtin}` : ""}. Prices in {state}, as read on {product.day}.</p>
         <h2>At every retailer</h2>
         <table>
@@ -21,7 +30,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
             {compare.data.map((c) => (
               <tr key={`${c.product.id}:${c.location.code}`}>
                 <td>{c.product.retailer.name}</td>
-                <td>{c.product.name} <span className="muted">{c.product.size}</span></td>
+                <td><Link href={`/product/${encodeURIComponent(c.product.id)}?state=${state}`}>{c.product.name}</Link> <span className="muted">{c.product.size}</span></td>
                 <td className={c.on_special ? "special" : undefined}>{money(c.prices.median_cents)}</td>
                 <td>{money(c.prices.normal_cents)}</td>
               </tr>
@@ -30,7 +39,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
         </table>
         <h2>Price history</h2>
         <Chart rows={rows} />
-        <p className="muted">{history.from} to {history.to}. A red dot is a day on special. Longer history comes with the paid plans.</p>
+        <p className="muted">{history.from} to {history.to}. A red dot is a day on special. Each point is the {state} price that day at {product.retailer.name}.</p>
       </>
     );
   } catch (e) {
