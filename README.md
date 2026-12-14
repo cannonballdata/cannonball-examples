@@ -11,9 +11,11 @@ History starts on 29 September 2026 for the Australian supermarkets and on 10 Oc
 | [`python-notebook`](python-notebook) | A Jupyter / Colab notebook: search, compare, a price chart and this week's specials in pandas. |
 | [`n8n-weekly-specials`](n8n-weekly-specials) | An n8n workflow: this week's specials in your state, emailed every Wednesday. |
 
-## Get a key (a minute, no card)
+## Get a key
 
-https://app.cannonballdata.com/api-key. The Free plan is 1,000 requests a month (10 a minute, 2 at once), up to 25 results a call, and 7 days of price history. Paid plans read more history: https://cannonballdata.com/pricing.
+Start a trial at https://app.cannonballdata.com/api-key: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. You start it on Stripe's secure checkout page and pick the plan it becomes; the same key keeps working on that plan.
+
+The trial reads every dataset on Starter's limits: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
 
 ```bash
 export CANNONBALL_KEY="cbf_..."
@@ -95,7 +97,7 @@ The app:
 2. For a chosen product: GET /v1/products/{id}/history?state=... and show a line chart of price_cents by day,
    marking on_special days, with the normal price (normal_cents) as a second line where present.
 3. A one-line summary: today's price, the lowest and highest in the window, and how far below its normal price it is.
-   The Free plan reads 7 days of history; say so under the chart.
+   The trial and Starter read 90 days of history; say so under the chart.
 Prices are integer cents: show dollars. Footer: "Data: Cannonball" linked to https://cannonballdata.com,
 and "Prices are read daily from each retailer's website and may differ in store."
 ```
@@ -114,11 +116,11 @@ Then run `/mcp` and sign in. Registry name: `io.github.cannonballdata/prices` ([
 
 Then ask "compare Tim Tam Original prices in QLD and show the last 7 days at Woolworths". Setup for Cursor and other clients: https://cannonballdata.com/docs/mcp
 
-## The rules that come with a free key
+## The rules that come with a trial key
 
 - Show **Data: Cannonball** linked to https://cannonballdata.com wherever your app shows the data.
 - Prices are information read from public websites on a given day; say when they're from, and that they may differ in store.
-- Don't imply a retailer endorses your app, and don't copy the data out in bulk. The full free terms are on the key page: https://app.cannonballdata.com/api-key
+- Don't imply a retailer endorses your app, and don't copy the data out in bulk. The full terms are the Data Licence: https://cannonballdata.com/terms/data-licence
 
 ## Built something?
 
