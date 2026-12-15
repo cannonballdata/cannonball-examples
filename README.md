@@ -4,9 +4,21 @@ Australian and New Zealand supermarket prices, with the history, from the [Canno
 
 History starts on 29 September 2026 for the Australian supermarkets and on 10 October 2026 for New Zealand, liquor and hardware. It grows by a day every morning.
 
+## Starter templates
+
+Small apps that work end to end. Each needs only a Cannonball API key, `CANNONBALL_API_KEY`.
+
+| Template | What it is | One click |
+|---|---|---|
+| [`nextjs-price-tracker`](nextjs-price-tracker) | Grocery price tracker web app: pick products, see today's price at every chain, chart each one's history. Next.js; every call server-side. | [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcannonballdata%2Fcannonball-examples%2Ftree%2Fmain%2Fnextjs-price-tracker&env=CANNONBALL_API_KEY&envDescription=Your%20Cannonball%20API%20key&envLink=https%3A%2F%2Fapp.cannonballdata.com%2Fapi-key&project-name=grocery-price-tracker&repository-name=grocery-price-tracker) |
+| [`liquor-price-alerts`](liquor-price-alerts) | Liquor price-drop alert bot: posts to Discord or Telegram when a watched bottle drops below your target. Deno, no dependencies. | [Deploy on Deno](https://console.deno.com/new?clone=https://github.com/cannonballdata/cannonball-examples&path=liquor-price-alerts) |
+| [`home-assistant`](home-assistant) | Home Assistant integration (HACS): sensors for a product's cheapest price and chain in your state. | [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=cannonballdata&repository=cannonball-examples&category=integration) |
+| [`grocery-inflation-notebook`](grocery-inflation-notebook) | Python notebook: AU grocery inflation by chain, a same-basket index per chain. Pairs with the Grocery Price Index. | [Open in Colab](https://colab.research.google.com/github/cannonballdata/cannonball-examples/blob/main/grocery-inflation-notebook/grocery-inflation-by-chain.ipynb) |
+
+## More examples
+
 | Folder | What it is |
 |---|---|
-| [`nextjs-price-tracker`](nextjs-price-tracker) | A Next.js app: search, compare one product at every retailer, chart its daily price. Every call is server-side. |
 | [`supabase-edge-proxy`](supabase-edge-proxy) | One Supabase edge function that holds the key and forwards a short list of read calls. The pattern Lovable and Bolt apps need. |
 | [`python-notebook`](python-notebook) | A Jupyter / Colab notebook: search, compare, a price chart and this week's specials in pandas. |
 | [`n8n-weekly-specials`](n8n-weekly-specials) | An n8n workflow: this week's specials in your state, emailed every Wednesday. |
@@ -18,11 +30,11 @@ Start a trial at https://app.cannonballdata.com/api-key: 14-day free trial. Card
 The trial reads every dataset on Starter's limits: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
 
 ```bash
-export CANNONBALL_KEY="cbf_..."
-curl -H "X-Api-Key: $CANNONBALL_KEY" "https://app.cannonballdata.com/api/v1/search?q=tim+tam&state=QLD&limit=3"
+export CANNONBALL_API_KEY="cbf_..."
+curl -H "X-Api-Key: $CANNONBALL_API_KEY" "https://app.cannonballdata.com/api/v1/search?q=tim+tam&state=QLD&limit=3"
 ```
 
-Every example reads the key from the environment (`CANNONBALL_KEY`) or the platform's secrets. None of them puts it in browser code.
+Every example reads the key from the environment or the platform's secrets: `CANNONBALL_API_KEY` in the starter templates (`CANNONBALL_KEY` in the older examples). None of them puts it in browser code. The templates also take an optional `CANNONBALL_API_BASE` (default `https://app.cannonballdata.com/api`).
 
 ## Build it in Lovable, Bolt or Replit
 
