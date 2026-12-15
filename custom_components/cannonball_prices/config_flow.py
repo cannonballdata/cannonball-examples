@@ -74,7 +74,12 @@ class CannonballConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_QUERY, default=defaults[CONF_QUERY]): str,
             }
         )
-        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="user",
+            data_schema=schema,
+            errors=errors,
+            description_placeholders={"key_url": "https://app.cannonballdata.com/api-key"},
+        )
 
     async def async_step_pick(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         state = self._input[CONF_STATE]

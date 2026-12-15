@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Cannonball prices",
-        "description": "Track a product's cheapest price across Australian chains. Get a key at https://app.cannonballdata.com/api-key (14-day free trial. Card required, cancel any time before day 14 and you pay nothing.)",
+        "description": "Track a product's cheapest price across Australian chains. Get a key at {key_url} (14-day free trial. Card required, cancel any time before day 14 and you pay nothing.)",
         "data": {
           "api_key": "API key",
           "state": "State",
