@@ -1,0 +1,24 @@
+# Checks the Home Assistant integration the way HACS and Home Assistant do.
+name: Home Assistant integration
+on:
+  pull_request:
+    paths: ["custom_components/**", "hacs.json", ".github/workflows/home-assistant.yml"]
+  push:
+    branches: [main]
+    paths: ["custom_components/**", "hacs.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master 2026-12-15
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
+        with:
+          category: integration
+          ignore: brands
