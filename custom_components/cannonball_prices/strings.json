@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cannonball prices",
+        "description": "Track a product's cheapest price across Australian chains. Get a key at https://app.cannonballdata.com/api-key (14-day free trial. Card required, cancel any time before day 14 and you pay nothing.)",
+        "data": {
+          "api_key": "API key",
+          "state": "State",
+          "query": "Product to find"
+        },
+        "data_description": {
+          "query": "For example: tim tam original, milk 2l, vegemite 380g"
+        }
+      },
+      "pick": {
+        "title": "Pick the product",
+        "description": "Prices in your state today. The sensor compares this product at every chain that sells it.",
+        "data": {
+          "product": "Product"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "That API key was refused.",
+      "cannot_connect": "Couldn't reach the Cannonball API. Try again in a minute.",
+      "no_results": "Nothing found. Try fewer words."
+    },
+    "abort": {
+      "already_configured": "This product is already tracked in that state."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cheapest_price": { "name": "Cheapest price" },
+      "cheapest_chain": { "name": "Cheapest chain" }
+    }
+  }
+}
