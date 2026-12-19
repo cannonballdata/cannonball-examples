@@ -25,9 +25,9 @@ Small apps that work end to end. Each needs only a Cannonball API key, `CANNONBA
 
 ## Get a key
 
-Start a trial at https://app.cannonballdata.com/api-key: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. You start it on Stripe's secure checkout page and pick the plan it becomes; the same key keeps working on that plan.
+Get a free key at https://app.cannonballdata.com/api-key: the Free plan is A$0, 300 requests a day and the last 7 days of price history, with a verified email. No card needed.
 
-The trial reads every dataset on Starter's limits: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
+To read further back, try the full API on Starter: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. It reads every dataset on Starter's limits: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
 
 ```bash
 export CANNONBALL_API_KEY="cbf_..."
@@ -128,7 +128,7 @@ Then run `/mcp` and sign in. Registry name: `io.github.cannonballdata/prices` ([
 
 Then ask "compare Tim Tam Original prices in QLD and show the last 7 days at Woolworths". Setup for Cursor and other clients: https://cannonballdata.com/docs/mcp
 
-## The rules that come with a trial key
+## The rules that come with a Free or trial key
 
 - Show **Data: Cannonball** linked to https://cannonballdata.com wherever your app shows the data.
 - Prices are information read from public websites on a given day; say when they're from, and that they may differ in store.
