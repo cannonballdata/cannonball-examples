@@ -8,12 +8,18 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const state = stateOf((await searchParams).state);
   try {
     // Three calls, one after another: a key may have 4 requests running at once (trial and Starter: 60 a minute).
-    // History reads your plan's window (trial and Starter: 90 days).
+    // History reads your plan's window (the Free plan: 7 days; Starter: 90 days).
     const { data: product } = await cannonball<{ data: Product }>(`/v1/products/${encodeURIComponent(id)}`, { state });
     const compare = await cannonball<{ data: Compared[] }>("/v1/compare", { product: id, state });
-    // About the last 90 days: the trial and Starter read 90 days of history (a date before that is refused).
+    // About the last 90 days (Starter's window). A plan that reads less (the Free plan: 7 days) refuses that date
+    // with history_not_in_plan, so then ask again without one and get the plan's own window.
     const from = new Date(Date.now() - 88 * 86400_000).toISOString().slice(0, 10);
-    const history = await cannonball<{ from: string; to: string; data: HistoryRow[] }>(`/v1/products/${encodeURIComponent(id)}/history`, { state, from });
+    type History = { from: string; to: string; data: HistoryRow[] };
+    const historyPath = `/v1/products/${encodeURIComponent(id)}/history`;
+    const history = await cannonball<History>(historyPath, { state, from }).catch((e) => {
+      if (e instanceof CannonballError && e.code === "history_not_in_plan") return cannonball<History>(historyPath, { state });
+      throw e;
+    });
     const watched = (await getWatchlist()).includes(id);
     const rows = history.data.filter((r) => r.location.code === state);
     return (

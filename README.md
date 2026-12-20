@@ -14,6 +14,7 @@ Small apps that work end to end. Each needs only a Cannonball API key, `CANNONBA
 | [`liquor-price-alerts`](liquor-price-alerts) | Liquor price-drop alert bot: posts to Discord or Telegram when a watched bottle drops below your target. Deno, no dependencies. | [Deploy on Deno](https://console.deno.com/new?clone=https://github.com/cannonballdata/cannonball-examples&path=liquor-price-alerts) |
 | [`home-assistant`](home-assistant) | Home Assistant integration (HACS): sensors for a product's cheapest price and chain in your state. | [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=cannonballdata&repository=cannonball-examples&category=integration) |
 | [`grocery-inflation-notebook`](grocery-inflation-notebook) | Python notebook: AU grocery inflation by chain, a same-basket index per chain. Pairs with the Grocery Price Index. | [Open in Colab](https://colab.research.google.com/github/cannonballdata/cannonball-examples/blob/main/grocery-inflation-notebook/grocery-inflation-by-chain.ipynb) |
+| [`coles-vs-woolworths-python`](coles-vs-woolworths-python) | Coles vs Woolworths price history in about 20 lines of Python: a pandas DataFrame and a chart. Runs with no key (the demo). | [Open in Colab](https://colab.research.google.com/github/cannonballdata/cannonball-examples/blob/main/coles-vs-woolworths-python/coles-vs-woolworths.ipynb) |
 
 ## More examples
 
@@ -22,6 +23,19 @@ Small apps that work end to end. Each needs only a Cannonball API key, `CANNONBA
 | [`supabase-edge-proxy`](supabase-edge-proxy) | One Supabase edge function that holds the key and forwards a short list of read calls. The pattern Lovable and Bolt apps need. |
 | [`python-notebook`](python-notebook) | A Jupyter / Colab notebook: search, compare, a price chart and this week's specials in pandas. |
 | [`n8n-weekly-specials`](n8n-weekly-specials) | An n8n workflow: this week's specials in your state, emailed every Wednesday. |
+| [`mcp-config`](mcp-config) | Ready-to-copy MCP config for Claude Desktop, Cursor, VS Code and Claude Code, the no-key demo server first, and a script that checks the server answers. |
+
+## Tutorials
+
+Step-by-step pages, each with code that runs against the live API: https://cannonballdata.com/docs/tutorials
+
+- [How to get Coles prices with an API](https://cannonballdata.com/docs/tutorials/coles-prices-api)
+- [Track Woolworths price history in Python](https://cannonballdata.com/docs/tutorials/woolworths-price-history-python)
+- [Build a grocery price comparison app (Australia)](https://cannonballdata.com/docs/tutorials/grocery-price-comparison-app)
+- [NZ supermarket prices API: PAK'nSAVE, New World, Woolworths NZ](https://cannonballdata.com/docs/tutorials/nz-supermarket-prices-api)
+- [Get this week's supermarket specials with an API](https://cannonballdata.com/docs/tutorials/supermarket-specials-api)
+- [Look up grocery prices by barcode](https://cannonballdata.com/docs/tutorials/grocery-barcode-lookup)
+- [Use Cannonball from Claude or Cursor via MCP](https://cannonballdata.com/docs/tutorials/mcp-claude-cursor)
 
 ## Get a key
 

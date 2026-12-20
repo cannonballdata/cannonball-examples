@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "cannonball-demo": { "url": "https://app.cannonballdata.com/api/mcp/demo" },
+    "cannonball": { "url": "https://app.cannonballdata.com/api/mcp" }
+  }
+}

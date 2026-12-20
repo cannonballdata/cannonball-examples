@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cannonball-demo": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://app.cannonballdata.com/api/mcp/demo"]
+    },
+    "cannonball": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://app.cannonballdata.com/api/mcp", "--header", "X-Api-Key:${CANNONBALL_KEY}"],
+      "env": { "CANNONBALL_KEY": "cbf_..." }
+    }
+  }
+}
