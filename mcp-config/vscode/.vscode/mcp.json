@@ -1,0 +1,6 @@
+{
+  "servers": {
+    "cannonball-demo": { "type": "http", "url": "https://app.cannonballdata.com/api/mcp/demo" },
+    "cannonball": { "type": "http", "url": "https://app.cannonballdata.com/api/mcp" }
+  }
+}

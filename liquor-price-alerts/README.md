@@ -10,7 +10,7 @@ A real run against the API (QLD prices). `ALERT_MODE=daily` makes it alert on a 
 
 ## What you need
 
-- `CANNONBALL_API_KEY`: start one at https://app.cannonballdata.com/api-key. 14-day free trial. Card required, cancel any time before day 14 and you pay nothing.
+- `CANNONBALL_API_KEY`: a free API key from https://app.cannonballdata.com/api-key works (the Free plan: A$0, 300 requests a day).
 - Somewhere to post, one of:
   - Discord: channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL, as `DISCORD_WEBHOOK_URL`.
   - Telegram: message @BotFather, `/newbot`, and copy the token as `TELEGRAM_BOT_TOKEN`. Add the bot to your chat, send it a message, and read the chat id from `https://api.telegram.org/bot<token>/getUpdates` as `TELEGRAM_CHAT_ID`.
@@ -54,8 +54,8 @@ Other hosts work too: any scheduler that can run `deno task check` once a day (G
 - `find.ts`: `GET /v1/search?vertical=liquor` to find ids.
 - No database: the alert rule only needs the last two days, which the history call already returns.
 
-Ten bottles cost ten requests a day, a tiny part of the trial's limits.
+Ten bottles cost ten requests a day, a tiny part of the Free plan's limits.
 
 Optional: `ALERT_MODE=daily` (alert every day a bottle stays under target), `WATCHLIST` (the watch.json content as an environment variable, instead of the file), `CANNONBALL_API_BASE` (default `https://app.cannonballdata.com/api`), `TELEGRAM_API` (a self-hosted Telegram Bot API server).
 
-Prices are the typical price across a retailer's stores in the state, read daily from each retailer's public website; they may differ in store. Keep "Data: Cannonball" in the message: it's the trial's attribution rule. API reference: https://cannonballdata.com/docs/reference
+Prices are the typical price across a retailer's stores in the state, read daily from each retailer's public website; they may differ in store. Keep "Data: Cannonball" in the message: it's the attribution rule on every key. API reference: https://cannonballdata.com/docs/reference

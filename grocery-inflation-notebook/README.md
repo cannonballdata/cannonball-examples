@@ -1,6 +1,6 @@
 # AU grocery inflation by chain (Python notebook)
 
-Has the same basket of branded groceries got dearer at Coles, Woolworths, ALDI and IGA? This notebook prices a basket by barcode at every chain, every day for the last three months, and builds a small price index per chain. pandas and matplotlib; about 30 API calls, so it runs on a trial key.
+Has the same basket of branded groceries got dearer at Coles, Woolworths, ALDI and IGA? This notebook prices a basket by barcode at every chain, every day for the last three months, and builds a small price index per chain. pandas and matplotlib; about 30 API calls, so it fits any plan's limits.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cannonballdata/cannonball-examples/blob/main/grocery-inflation-notebook/grocery-inflation-by-chain.ipynb)
 
@@ -12,7 +12,7 @@ It pairs with the [Cannonball Grocery Price Index](https://cannonballdata.com/gr
 
 ## Run it
 
-You need one thing: a Cannonball API key. Start one at https://app.cannonballdata.com/api-key: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing.
+You need one thing: a Cannonball API key. Three months of history needs Starter (90 days), which you can try first: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. Start it from https://cannonballdata.com/pricing. A free API key (https://app.cannonballdata.com/api-key) runs the notebook over the last 7 days.
 
 - **Colab:** press the badge, add the key in the Secrets panel (the key icon) as `CANNONBALL_API_KEY`, and Run all.
 - **Jupyter or VS Code:** `export CANNONBALL_API_KEY=cbf_...`, open `grocery-inflation-by-chain.ipynb`, Run all. (No key in the environment: it asks for it.)
@@ -28,3 +28,5 @@ Things to change at the top of the cells: `STATE`, `BASKET` (any barcodes), `REG
 A handful of products makes a noisy index: one price change moves a line. It's a starting point for your own analysis, not a measure of inflation. Prices are read daily from each retailer's public website and may differ in store. This is information, not advice.
 
 Optional: `CANNONBALL_API_BASE` changes the API base (default `https://app.cannonballdata.com/api`).
+
+Docs: https://cannonballdata.com/docs (quickstart: https://cannonballdata.com/docs/quickstart, tutorials: https://cannonballdata.com/docs/tutorials).
