@@ -11,10 +11,10 @@ supabase functions deploy cannonball
 Then from the frontend (see `example-frontend.ts`):
 
 ```
-GET <SUPABASE_URL>/functions/v1/cannonball/search?q=tim+tam&state=QLD
+GET <SUPABASE_URL>/functions/v1/cannonball/search?q=tim+tam&state=QLD&limit=10
 GET <SUPABASE_URL>/functions/v1/cannonball/products/woolworths:36066/history?state=QLD
 GET <SUPABASE_URL>/functions/v1/cannonball/compare?gtin=79310072000281&state=QLD
-GET <SUPABASE_URL>/functions/v1/cannonball/specials?week=current&state=NSW&chain=coles,woolworths
+GET <SUPABASE_URL>/functions/v1/cannonball/specials?week=current&state=NSW&chain=coles,woolworths&limit=20
 ```
 
 What the function does:
@@ -28,7 +28,7 @@ Run it locally:
 ```bash
 cp .env.example .env    # put the key in
 supabase functions serve cannonball --env-file .env
-curl "http://localhost:54321/functions/v1/cannonball/search?q=milk&state=VIC" -H "Authorization: Bearer <anon key>"
+curl "http://localhost:54321/functions/v1/cannonball/search?q=milk&state=VIC&limit=10" -H "Authorization: Bearer <anon key>"
 ```
 
 A free key may run 2 requests at once (30 a minute; Starter 4 at once, 60 a minute), so have the frontend call one at a time, or search on Enter rather than on every keystroke.
