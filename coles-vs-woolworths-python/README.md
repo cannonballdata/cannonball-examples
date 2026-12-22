@@ -26,7 +26,7 @@ Get a free API key at https://app.cannonballdata.com/api-key: the Free plan is A
 
 ## Other products
 
-Find an id with `GET /v1/search?q=vegemite&state=QLD` (the demo lists its products at `GET /v1/demo/products`), then change the two ids in `prices.py`. Ids are `<retailer>:<retailer code>`, such as `coles:329607`. States: NSW, VIC, QLD, SA, WA, TAS, ACT, NT.
+Find an id with `GET /v1/search?q=vegemite&state=QLD&limit=10` (the demo lists its products at `GET /v1/demo/products`), then change the two ids in `prices.py`. Ids are `<retailer>:<retailer code>`, such as `coles:329607`. States: NSW, VIC, QLD, SA, WA, TAS, ACT, NT.
 
 ## Read more
 

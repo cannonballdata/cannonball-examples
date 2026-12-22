@@ -1,6 +1,6 @@
 // Supabase edge function "cannonball": a small, safe proxy to the Cannonball API.
 // The key lives in the function's secrets (CANNONBALL_KEY) and never reaches the browser.
-// The frontend calls:  <SUPABASE_URL>/functions/v1/cannonball/search?q=tim+tam&state=QLD
+// The frontend calls:  <SUPABASE_URL>/functions/v1/cannonball/search?q=tim+tam&state=QLD&limit=10
 //
 // What it allows: GET only, five read paths, a short list of query parameters, and an origin list (ALLOWED_ORIGINS).
 // What it adds: the key header, and a one-hour cache header (prices change once a day).

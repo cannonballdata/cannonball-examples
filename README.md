@@ -73,7 +73,7 @@ Rules:
 - Prices are integer cents by state: show them as dollars, with the state and the day they are from.
 
 Screens:
-1. A search box (GET /v1/search?q=...&state=<the user's state>). Each result shows name, size,
+1. A search box (GET /v1/search?q=...&state=<the user's state>&limit=10). Each result shows name, size,
    retailer and the price in the chosen state.
 2. A product page: the price at every retailer (GET /v1/compare?product={id}&state=...) cheapest first,
    and a line chart of GET /v1/products/{id}/history?state=... (one point a day).
@@ -99,7 +99,7 @@ Rules:
 
 The app:
 1. A state picker (NSW, VIC, QLD, SA, WA, TAS, ACT, NT) and chain chips (coles, woolworths, iga, aldi).
-2. GET /v1/specials?week=current&state=...&chain=...&vertical=grocery: cards with product name, size, retailer,
+2. GET /v1/specials?week=current&state=...&chain=...&vertical=grocery&limit=20: cards with product name, size, retailer,
    sale price, normal price and discount_percent, biggest discount first.
 3. A "Next week" tab: the same call with week=next (announced catalogue specials that haven't started).
 Prices are integer cents: show dollars. Footer: "Data: Cannonball" linked to https://cannonballdata.com,
@@ -119,7 +119,7 @@ Rules:
 - Server routes call https://app.cannonballdata.com/api/v1/... with the header X-Api-Key, one request at a time.
 
 The app:
-1. /api/search?q=&state= -> GET /v1/search. A search box and state picker.
+1. /api/search?q=&state= -> GET /v1/search with limit=10. A search box and state picker.
 2. For a chosen product: GET /v1/products/{id}/history?state=... and show a line chart of price_cents by day,
    marking on_special days, with the normal price (normal_cents) as a second line where present.
 3. A one-line summary: today's price, the lowest and highest in the window, and how far below its normal price it is.
