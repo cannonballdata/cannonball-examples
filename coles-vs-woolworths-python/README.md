@@ -22,7 +22,7 @@ export CANNONBALL_KEY="cbf_..."
 python prices.py
 ```
 
-Get a free API key at https://app.cannonballdata.com/api-key: the Free plan is A$0, 300 requests a day and the last 7 days of history. No card needed. Paid plans read further back: https://cannonballdata.com/pricing.
+Get a free API key at https://app.cannonballdata.com/api-key: the Free plan is A$0 for 14 days, 100 requests a day and the last 7 days of history. No card needed. Paid plans read further back: https://cannonballdata.com/pricing.
 
 ## Other products
 

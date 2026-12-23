@@ -10,7 +10,7 @@ A real run against the API (QLD prices). `ALERT_MODE=daily` makes it alert on a 
 
 ## What you need
 
-- `CANNONBALL_API_KEY`: a free API key from https://app.cannonballdata.com/api-key works (the Free plan: A$0, 300 requests a day).
+- `CANNONBALL_API_KEY`: a free API key from https://app.cannonballdata.com/api-key works (the Free plan: A$0 for 14 days, 100 requests a day).
 - Somewhere to post, one of:
   - Discord: channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL, as `DISCORD_WEBHOOK_URL`.
   - Telegram: message @BotFather, `/newbot`, and copy the token as `TELEGRAM_BOT_TOKEN`. Add the bot to your chat, send it a message, and read the chat id from `https://api.telegram.org/bot<token>/getUpdates` as `TELEGRAM_CHAT_ID`.
@@ -54,7 +54,7 @@ Other hosts work too: any scheduler that can run `deno task check` once a day (G
 - `find.ts`: `GET /v1/search?vertical=liquor` to find ids.
 - No database: the alert rule only needs the last two days, which the history call already returns.
 
-Ten bottles cost ten requests a day, a tiny part of the Free plan's limits.
+Ten bottles cost ten requests a day, a tenth of the Free plan's 100 requests a day.
 
 Optional: `ALERT_MODE=daily` (alert every day a bottle stays under target), `WATCHLIST` (the watch.json content as an environment variable, instead of the file), `CANNONBALL_API_BASE` (default `https://app.cannonballdata.com/api`), `TELEGRAM_API` (a self-hosted Telegram Bot API server).
 

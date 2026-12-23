@@ -31,6 +31,6 @@ supabase functions serve cannonball --env-file .env
 curl "http://localhost:54321/functions/v1/cannonball/search?q=milk&state=VIC&limit=10" -H "Authorization: Bearer <anon key>"
 ```
 
-A free key may run 2 requests at once (30 a minute; Starter 4 at once, 60 a minute), so have the frontend call one at a time, or search on Enter rather than on every keystroke.
+A free key may run 2 requests at once (10 a minute; Starter 4 at once, 60 a minute), so have the frontend call one at a time, or search on Enter rather than on every keystroke.
 
 Docs: https://cannonballdata.com/docs (quickstart: https://cannonballdata.com/docs/quickstart, tutorials: https://cannonballdata.com/docs/tutorials).
