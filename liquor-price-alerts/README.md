@@ -10,7 +10,7 @@ A real run against the API (QLD prices). `ALERT_MODE=daily` makes it alert on a 
 
 ## What you need
 
-- `CANNONBALL_API_KEY`: a free API key from https://app.cannonballdata.com/api-key works (the Free plan: A$0, 300 requests a day).
+- `CANNONBALL_API_KEY`: a free API key from https://app.cannonballdata.com/api-key works (the Free plan: A$0 for 14 days, 100 requests a day).
 - Somewhere to post, one of:
   - Discord: channel settings > Integrations > Webhooks > New Webhook > Copy Webhook URL, as `DISCORD_WEBHOOK_URL`.
   - Telegram: message @BotFather, `/newbot`, and copy the token as `TELEGRAM_BOT_TOKEN`. Add the bot to your chat, send it a message, and read the chat id from `https://api.telegram.org/bot<token>/getUpdates` as `TELEGRAM_CHAT_ID`.

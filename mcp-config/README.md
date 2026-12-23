@@ -9,7 +9,7 @@ Two servers, both remote (Streamable HTTP):
 | `cannonball-demo` | `https://app.cannonballdata.com/api/mcp/demo` | Nothing. A fixed set of everyday products and the last 90 days. |
 | `cannonball` | `https://app.cannonballdata.com/api/mcp` | A sign-in with your Cannonball account (OAuth), or your key in the `X-Api-Key` header. Every product. |
 
-Get a free API key at https://app.cannonballdata.com/api-key: the Free plan is A$0, 300 requests a day and the last 7 days of history. No card needed.
+Get a free API key at https://app.cannonballdata.com/api-key: the Free plan is A$0 for 14 days, 100 requests a day and the last 7 days of history. No card needed.
 
 ## Cursor
 

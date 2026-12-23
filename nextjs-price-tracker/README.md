@@ -12,7 +12,7 @@ Screenshots from a real run (prices in QLD, as read on 12 December 2026).
 
 ## Run it
 
-You need one thing: a Cannonball API key. Get a free API key at https://app.cannonballdata.com/api-key (the Free plan: A$0, 300 requests a day, the last 7 days of history). The Free plan's chart shows the last 7 days; to chart about 90 days, use Starter, which you can try first: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing.
+You need one thing: a Cannonball API key. Get a free API key at https://app.cannonballdata.com/api-key (the Free plan: A$0 for 14 days, 100 requests a day, the last 7 days of history). The Free plan's chart shows the last 7 days; to chart about 90 days, use Starter, which you can try first: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing.
 
 ```bash
 cp .env.example .env.local      # put your key in CANNONBALL_API_KEY
@@ -34,7 +34,7 @@ On Vercel, press the button above: it asks for `CANNONBALL_API_KEY` and deploys.
 | `app/actions.ts`, `lib/watchlist.ts` | Watch and remove (server actions writing the cookie). | |
 | `app/api/search/route.ts` | The same search as JSON, for your own frontend or a mobile app. | `GET /v1/search` |
 
-A list of 8 products costs at most 8 requests an hour, well inside the Free plan's limits. The chart reads about the last 90 days, which is the trial's and Starter's history window.
+A list of 8 products costs at most 8 requests an hour, plus searches and product pages. The Free plan has 100 requests a day, so 8 products opened every hour use it up in about half a day: for that, keep answers longer (`revalidate` in `lib/cannonball.ts`) or use a paid plan. The chart reads about the last 90 days, which is the trial's and Starter's history window.
 
 Optional: `CANNONBALL_API_BASE` changes the API base (default `https://app.cannonballdata.com/api`).
 
