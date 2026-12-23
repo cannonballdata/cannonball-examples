@@ -41,7 +41,7 @@ Step-by-step pages, each with code that runs against the live API: https://canno
 
 Get a free key at https://app.cannonballdata.com/api-key: the Free plan is A$0 for 14 days, 100 requests a day and the last 7 days of price history, with a verified email. No card needed.
 
-To read further back, try the full API on Starter: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. It reads every dataset on Starter's limits: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
+To read further back, try the full API on Starter: 14-day free trial. Card required, cancel any time before day 14 and you pay nothing. It reads the Lookup API on Starter's limits, and the bulk Specials Feed: 150,000 requests a month (60 a minute, 10,000 a day), up to 100 results a call, and 90 days of price history. Plans and prices: https://cannonballdata.com/pricing.
 
 ```bash
 export CANNONBALL_API_KEY="cbf_..."
