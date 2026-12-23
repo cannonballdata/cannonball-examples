@@ -54,7 +54,7 @@ Other hosts work too: any scheduler that can run `deno task check` once a day (G
 - `find.ts`: `GET /v1/search?vertical=liquor` to find ids.
 - No database: the alert rule only needs the last two days, which the history call already returns.
 
-Ten bottles cost ten requests a day, a tiny part of the Free plan's limits.
+Ten bottles cost ten requests a day, a tenth of the Free plan's 100 requests a day.
 
 Optional: `ALERT_MODE=daily` (alert every day a bottle stays under target), `WATCHLIST` (the watch.json content as an environment variable, instead of the file), `CANNONBALL_API_BASE` (default `https://app.cannonballdata.com/api`), `TELEGRAM_API` (a self-hosted Telegram Bot API server).
 
